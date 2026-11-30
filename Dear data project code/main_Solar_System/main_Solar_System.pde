@@ -203,6 +203,7 @@ void mousePressed()
     selectedStarName=StarName;// sotres star name
     screenView=true; // Makes screenView true so the drawPlaentPage can be called if if staement
     newPageStar= new Stars(selectedStar.decimal, width/2, height/2,selectedStar.tableCode); // using the constructor method We can create the star for the new page
+    calculatePlanetPercentages(selectedStar.tableCode);// this calls the percentages for plaents to be clicked
     //println(selectedStar.tableCode); // this si a test line to see if the correct table code is being printed
     newPagePlanet= new Planets(newPageStar.StarDiameter+60, 20, 0, 0.02, (255)); // using the constructor method for planets to create planets on new star page
   }
@@ -298,7 +299,67 @@ void calculateStarPercentages()
     
 }
 
+// this calculates percentages for planets
+void calculatePlanetPercentages(String selectedInitiator)
+{
+  // to prevent prevoius star counts carrying over
+  UCount = 0;
+  HCount = 0;
+  SCount = 0;
+  ICount = 0;
+  WCount = 0;
+  Planets_Total_Count = 0;
+  // for loop to retriev the data
+  for (int i=1; i < table.getRowCount(); i++)
+  {
+    TableRow row = table.getRow(i); // this access all the rows in data file
+    String initiator = row.getString(0); // stores all data for column 1
+    String location = row.getString(1); // gets all data from
+    //checks to see if the data in second column belongs to the rigth star
+    if (initiator.equals(selectedInitiator))
+    {
+      Planets_Total_Count++; // increaces the count for planet if the the the initiator belongs to the star
 
+      if (location.equals("U"))
+      {
+        UCount++;
+      } else if (location.equals("H"))
+      {
+        HCount++;
+      } else if (location.equals("W"))
+      {
+        WCount++;
+      } else if (location.equals("S"))
+      {
+        SCount++;
+      } else if (location.equals("I"))
+      {
+        ICount++;
+      }
+    }
+  }
+  // prints total count var for the planets based on star clicked
+  println("University: " + UCount);
+  println("Home: " + HCount);
+  println("Work: " + WCount);
+  println("Stratford: " + SCount);
+  println("Ilford: " + ICount);
+  println("Total data items: "+ Planets_Total_Count);
+
+  // Calculates the percentage value in decimal format between 0-1
+  UPct= (float)UCount/Planets_Total_Count;
+  HPct= (float)HCount/Planets_Total_Count;
+  WPct= (float)WCount/Planets_Total_Count;
+  SPct= (float)SCount/Planets_Total_Count;
+  IPct= (float)ICount/Planets_Total_Count;
+
+  // Prints the full percentage value
+  println("University: " + UPct*100 + "%");
+  println("Home: " + HPct*100 + "%");
+  println("Work: " + WPct*100 + "%");
+  println("Stratford: " + SPct*100 + "%");
+  println("Ilford: " + IPct*100 + "%");
+}
 
 
 
