@@ -67,7 +67,7 @@ void setup()
   }
 
 
-  size(1500, 800); // sets screen size
+  size(1500, 900); // sets screen size
   noStroke(); // removes all outlines
   background(0); //makes background black for 'SPACE'
 
@@ -149,8 +149,7 @@ void displayHoverStar()
 
 // this is a new object for stars which will be printed on the drawPlanet Page
 Stars newPageStar=null; 
-// This is a new object for planets which will be printed on the drawPlanet page
-Planets newPagePlanet=null;
+
 
 //Back button from drawPlanetPage to displayHoverStar
 float buttonXPos=10, buttonYPos=10;//the position of the buttons
@@ -159,20 +158,32 @@ String selectedStarName="";//thsi will store the name of star to be used on newP
 
 void drawPlanetPage()
 {
+    for (int i = 0; i < planetList.size(); i++)
+  {
+    Planets p = planetList.get(i);
+    drawOrbitLine(newPageStar.x, newPageStar.y, p.orbital_distance);
+  }
   newPageStar.display();//so the star can be displayed on the new page
-  newPagePlanet.update(); // this will updates the planets position
-  newPagePlanet.display(newPageStar.x,newPageStar.y);
+  
+  // goes through the whoel lanetList array
+  for (int i =0; i<planetList.size(); i++)
+  {
+    Planets p = planetList.get(i);   //Declares var that can refer to Planet object
+    p.display(newPageStar.x, newPageStar.y);// passes in the stars xa nd y coordiantes
+    p.update();
+  }
+
   pushStyle();//Thsi allows us to create new style that effects everythign withing push and pop style
   
     pushStyle();
   // Box
   noFill();
-  stroke(255);
+  stroke(selectedStar.col);
   strokeWeight(4);
   rect(650,15,200,60);
   
   // star name
-  fill(255);
+  fill(selectedStar.col);
   textSize(40);
   textAlign(CENTER);
   text(selectedStarName, width/2, 60);
@@ -205,7 +216,8 @@ void mousePressed()
     newPageStar= new Stars(selectedStar.decimal, width/2, height/2,selectedStar.tableCode); // using the constructor method We can create the star for the new page
     calculatePlanetPercentages(selectedStar.tableCode);// this calls the percentages for plaents to be clicked
     //println(selectedStar.tableCode); // this si a test line to see if the correct table code is being printed
-    newPagePlanet= new Planets(newPageStar.StarDiameter+60, 20, 0, 0.02, (255)); // using the constructor method for planets to create planets on new star page
+    buildPlanets(selectedStar.tableCode, newPageStar.StarDiameter);// Passes the stars tabel code and its star diamter
+
   }
   else if(mouseButton==LEFT && screenView==true && mouseX>=buttonXPos && mouseX<=buttonXPos+Xwidth && mouseY>=buttonYPos && mouseY<=buttonYPos+Yheight)//Checks to see if mouse x is within the back button
   {
@@ -213,6 +225,7 @@ void mousePressed()
     selectedStar= null; // sets it to nothign
     newPageStar = null; // sets it to nothing
     selectedStarName="";// sets it to nothing
+    planetList.clear();// clears the planet list so it can be reloaded when a new star is clicked
   }
 }
 
@@ -426,4 +439,162 @@ void StarInfoBlock(Stars s, String name, float pct)
   text("Coordiantes: " + "("+x+","+y+")",1140, 110);
   
   popStyle();//this restores the previous settings so the white stars in background do not have green onlines only the box
+}
+
+// Takes in the identifier, and diameter
+void buildPlanets(String starCode, float diameter)
+{
+  planetList.clear();// so planets from previous clicks which are stored are removed
+  IntDict tally= new IntDict();
+  for (int i =1; i<table.getRowCount(); i++)
+  {
+    TableRow row =table.getRow(i); // referneces the table row
+    if (row.getString(0).equals(starCode))
+    {
+      String key = row.getString(1).trim() + "|" + row.getString(2).trim() + "|" +row.getString(3).trim() + "|" + row.getString(4).trim();
+      tally.increment(key);
+    }
+  }
+  //println("Planets for " + starCode + ": " + tally.size());
+  //for (String key : tally.keys())
+  //{
+  //  println(key + "  x" + tally.get(key));
+  //}
+  tally.sortKeys();
+  String[] keys = tally.keyArray();
+  float innerRadius= diameter/2  + 40;
+  float outerRadius=420;
+  float spacing=(outerRadius-innerRadius)/max(1, keys.length-1);
+  spacing=min(spacing,40);// for planet
+    
+    
+  for (int i=0; i<keys.length; i++)
+  {
+    String key=keys[i];
+    String[] parts= split(key, '|');
+    float orbitalDistance=innerRadius+i*spacing;
+    float planetSize = 12 + sqrt(tally.get(key))*4;
+    float startAngle = random(TWO_PI);
+    color planetColour = reasonColour(parts[1]);
+    color patternColour = oppositeColour(planetColour);
+    float speed = planetSpeed(parts[3]);
+    planetList.add(new Planets(orbitalDistance, planetSize, startAngle, speed, planetColour, patternColour));
+  }
+}
+
+color reasonColour(String reason)
+{
+  color planetColour=color(255);
+  {
+    if (reason.equals("GCC"))
+    {
+      planetColour=color(60, 200, 90); //green
+    } 
+    else if (reason.equals("HE"))
+    {
+      planetColour=color(255, 140, 0); //orange
+    } 
+    else if (reason.equals("H"))
+    {
+      planetColour=color(230, 60, 60); //red
+    } 
+    else if (reason.equals("L"))
+    {
+      planetColour=color(70, 130, 255);//blue
+    } 
+    else if (reason.equals("GN"))
+    {
+      planetColour=color(170, 90, 230);//purple
+    } 
+    else if (reason.equals("B"))
+    {
+      planetColour=color(255, 220, 60);//yellow
+    } 
+    else if (reason.equals("T"))
+    {
+      planetColour=color(0, 200, 200);//teal
+    } 
+    else if (reason.equals("R"))
+    {
+      planetColour=color(255, 60, 160);//hot pink
+    } 
+    else if (reason.equals("ESOC"))
+    {
+      planetColour=color(140, 200, 40);//lime
+    } 
+    else if (reason.equals("M"))
+    {
+      planetColour=color(150, 100, 50);//brown
+    } 
+    else if (reason.equals("Q"))
+    {
+      planetColour=color(255, 170, 120);//peach
+    } 
+    else if (reason.equals("F"))
+    {
+      planetColour=color(90, 60, 200); //indigo
+    } 
+    else if (reason.equals("W"))
+    {
+      planetColour=color(220, 120, 160); // rose
+    }
+  } return planetColour;
+}
+
+float planetSpeed(String method)
+{
+  float speed= 0.0;
+  if (method.equals("V"))
+  {
+    speed=0.01; // fastest method of interaction
+  }
+  else if(method.equals("C"))
+  {
+     speed=0.005; 
+  }
+  else if (method.equals("T"))
+  {
+     speed=0.0025; 
+  }
+  return speed;
+}
+
+
+
+void drawOrbitLine(float PlanetCentreX, float PlanetCentreY, float radius)
+{
+  pushStyle(); //keeps the style from affecting anything else
+  noFill();
+  stroke(255,40); // white low transparency
+  strokeWeight(1);
+  
+  int dashes=max(20, int(radius/3)); // makes it so larger orbits have more dashes
+  float step = TWO_PI / dashes; // angle needed for each dash line
+  
+  for (int i =0; i<dashes; i++)
+  {
+   float a = i*step;
+   arc(PlanetCentreX, PlanetCentreY, radius*2, radius*2, a, a+step*0.5);//
+  }
+  popStyle();
+}
+
+
+// This all Deals with Pattersn that appear
+
+color oppositeColour(color c)
+{
+ float colourR=red(c);
+ float colourG=green(c);
+ float colourB=blue(c);
+ 
+ float highestVal=max(colourR, colourG, colourB);
+ float lowestVal=min(colourR, colourG, colourB);
+ float sum=highestVal+lowestVal;
+ 
+ float newColourR=sum-colourR;
+ float newColourG=sum-colourG;
+ float newColourB=sum-colourB;
+ color newColour=color(newColourR, newColourG, newColourB);
+ return newColour;
 }

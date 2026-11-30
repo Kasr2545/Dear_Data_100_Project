@@ -4,10 +4,11 @@ class Planets{
     float speed; // how much the angle grows each frame to mak eplanet move
     float diameter; // the width of the planet
     color col; // the planets colour
+    color patternColour; // the colour of the pattern on the planet
 
     //this is the constructor method for Planets
     //takes in 5 parameters
-    Planets(float orbital_distance, float diameter,float angle, float speed, color col)
+    Planets(float orbital_distance, float diameter,float angle, float speed, color col, color patternColour)
     {
         // 'this.' makes it so all the varibles below refers to the current Planets instance
         this.orbital_distance=orbital_distance;
@@ -15,6 +16,7 @@ class Planets{
         this.angle=angle;
         this.speed=speed;
         this.col=col;
+        this.patternColour=patternColour;
     }
 
     // this updtaes the angle for the planet using its speed so planet can move
