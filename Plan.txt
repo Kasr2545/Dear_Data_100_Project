@@ -95,3 +95,6 @@ Main Planet Formation:
 
     ADDONS to plan:
     - I have decided to add a text box where it shows details such as the name of star, its percentage value and Coordinates
+    - When Planet it creates a new page where star is centred with its name at top and a back button to go to main page.
+    - Added orbit lines to help with differentiation of each planet as it looks messy with just planets.
+    - Need to add pause button, this is so the planets can be stopped and hovered on for certain information the same way for the Sun -- Need to do
