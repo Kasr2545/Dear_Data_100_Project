@@ -477,8 +477,9 @@ void buildPlanets(String starCode, float diameter)
     float startAngle = random(TWO_PI);
     color planetColour = reasonColour(parts[1]);
     color patternColour = oppositeColour(planetColour);
+    int pattern = planetPatternType(parts[2]);
     float speed = planetSpeed(parts[3]);
-    planetList.add(new Planets(orbitalDistance, planetSize, startAngle, speed, planetColour, patternColour));
+    planetList.add(new Planets(orbitalDistance, planetSize, startAngle, speed, planetColour, patternColour, pattern));
   }
 }
 
@@ -597,4 +598,42 @@ color oppositeColour(color c)
  float newColourB=sum-colourB;
  color newColour=color(newColourR, newColourG, newColourB);
  return newColour;
+}
+
+// turns the people column into a pattern number (0 means no pattern, 1-10 means a pattern)
+int planetPatternType(String people)
+{
+  int type = 0;
+  if (people.equals("Fam"))
+  {
+    type = 1;
+  } else if (people.equals("Fri"))
+  {
+    type = 2;
+  } else if (people.equals("Lec"))
+  {
+    type = 3;
+  } else if (people.equals("Tut"))
+  {
+    type = 4;
+  } else if (people.equals("CW"))
+  {
+    type = 5;
+  } else if (people.equals("LS"))
+  {
+    type = 6;
+  } else if (people.equals("S"))
+  {
+    type = 7;
+  } else if (people.equals("M"))
+  {
+    type = 8;
+  } else if (people.equals("DI"))
+  {
+    type = 9;
+  } else if (people.equals("ESOC"))
+  {
+    type = 10;
+  }
+  return type;
 }
