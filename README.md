@@ -27,7 +27,6 @@ I have chosen to collect data on interactions I have with people.
     Me                 - Me
     Familty            - Fam
     Co-worker          - CW 
-    Driving Instructor - DI
     Lunch Staff        - LS
 
 Column 2: My Loaction at the time interaction.
@@ -35,7 +34,6 @@ Column 2: My Loaction at the time interaction.
     
     University - U
     Home       - H
-    Road       - R
     Stratford  - S
     Ilford     - I
     Work       - W
