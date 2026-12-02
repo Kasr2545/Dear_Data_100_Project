@@ -156,6 +156,14 @@ float buttonXPos=10, buttonYPos=10;//the position of the buttons
 float Xwidth=135, Yheight=50;// stores the size of the button
 String selectedStarName="";//thsi will store the name of star to be used on newPlanet Page
 
+// This is so the planets speed can be paused
+boolean paused = false; // by default it is not paused
+
+// These variables are used to make th ebutton fot he pasue button
+float pauseXPos = 10, pauseYPos=70; // the position of the pause button
+float pauseWidth = 135, pauseHeight=50; // the size of the pause button
+
+
 void drawPlanetPage()
 {
     for (int i = 0; i < planetList.size(); i++)
@@ -170,7 +178,10 @@ void drawPlanetPage()
   {
     Planets p = planetList.get(i);   //Declares var that can refer to Planet object
     p.display(newPageStar.x, newPageStar.y);// passes in the stars xa nd y coordiantes
-    p.update();
+    if (!paused) // cecks to see if the paused variable is false, if it is false then the planets will move
+    {
+      p.update(); // calls the update method for the planet to make it move
+    }
   }
 
   pushStyle();//Thsi allows us to create new style that effects everythign withing push and pop style
@@ -197,11 +208,26 @@ void drawPlanetPage()
   rect(buttonXPos, buttonYPos, Xwidth, Yheight);
   
   //thsi out puts text
-  fill(0, 255, 0);            // MUST call fill() because noFill() turns text invisible!
-  textSize(50);               // Sets text size
-  textAlign(LEFT);  // Anchor text from left side
-  text("BACK",20,50); // Centres from x=20 and y=50
+  fill(0, 255, 0);                                     // MUST call fill() because noFill() turns text invisible!
+  textSize(50);                                        // Sets text size
+  textAlign(LEFT);                                     // Anchor text from left side
+  text("BACK",20,50);                                  // Centres from x=20 and y=50
   popStyle();
+
+  // This creates the pause/play button
+  pushStyle();                                        //This allows us to create new style that effects everythign withing push and pop style
+  //this makes the box
+  noFill();                                            // makes background transparent
+  stroke(0, 255, 0);                                   // Makes outline green
+  strokeWeight(2);                                     // Makes outline thickness 2px
+  rect(pauseXPos, pauseYPos, pauseWidth, pauseHeight); // Draws the rectangle for the pause/play button
+
+  //thsi out puts text
+  fill(0, 255, 0);                        // MUST call fill() because noFill() turns text invisible!
+  textSize(50);                           // Sets text size
+  textAlign(LEFT);                        // Anchor text from left side
+  text(paused ? "PLAY" : "PAUSE",10,110); // Displays the appropriate text based on the paused state
+  popStyle(); //This restores the previous settings so the white stars in background do not have green onlines only the box
 }
 
 
@@ -217,7 +243,6 @@ void mousePressed()
     calculatePlanetPercentages(selectedStar.tableCode);// this calls the percentages for plaents to be clicked
     //println(selectedStar.tableCode); // this si a test line to see if the correct table code is being printed
     buildPlanets(selectedStar.tableCode, newPageStar.StarDiameter);// Passes the stars tabel code and its star diamter
-
   }
   else if(mouseButton==LEFT && screenView==true && mouseX>=buttonXPos && mouseX<=buttonXPos+Xwidth && mouseY>=buttonYPos && mouseY<=buttonYPos+Yheight)//Checks to see if mouse x is within the back button
   {
@@ -226,6 +251,10 @@ void mousePressed()
     newPageStar = null; // sets it to nothing
     selectedStarName="";// sets it to nothing
     planetList.clear();// clears the planet list so it can be reloaded when a new star is clicked
+    paused=false; // makes it so the pause button is reset to false when back button is clicked
+  } else if(mouseButton==LEFT && screenView==true && mouseX>=pauseXPos && mouseX<=pauseXPos+pauseWidth && mouseY>=pauseYPos && mouseY<=pauseYPos+pauseHeight)
+  {
+    paused = !paused; // toggles the paused state
   }
 }
 
