@@ -7,9 +7,19 @@ class Planets{
     color patternColour; // the colour of the pattern on the planet
     int patternType; // the type of pattern on the planet, 0=none, 1=stripes, 2=spots
 
+    // the following variables are used to store the data for each planet
+    String location; // stores planets location value
+    String reason;
+    String people;
+    String method;
+    int count;  // will act as a count
+    float localPct; // this will store the  pct the number of tiems the planets have the same data for the chosen star, if you have 2 rows the exact same tht get shown as one planet
+    float globalPct;
+    float planetX, planetY;// planets x an y locations
+
     //this is the constructor method for Planets
     //takes in 6 parameters
-    Planets(float orbital_distance, float diameter,float angle, float speed, color col, color patternColour, int patternType)
+    Planets(float orbital_distance, float diameter,float angle, float speed, color col, color patternColour, int patternType, String location, String reason, String people, String method, int count, float localPct, float globalPct)
     {
         // 'this.' makes it so all the varibles below refers to the current Planets instance
         this.orbital_distance=orbital_distance;
@@ -19,6 +29,14 @@ class Planets{
         this.col=col;
         this.patternColour=patternColour;
         this.patternType=patternType;
+
+        this.location=location;
+        this.reason=reason;
+        this.people=people;
+        this.method=method;
+        this.count=count;
+        this.localPct=localPct;
+        this.globalPct=globalPct;
     }
 
     // this updtaes the angle for the planet using its speed so planet can move
@@ -30,8 +48,8 @@ class Planets{
     // it will take in parameters of the suns x and y pos to determine the planets position from sun
     void display(float centreX, float centreY)
     {
-    float planetX=centreX+orbital_distance*cos(angle);// planetX changes as angle updates changing overval of cos(angle)
-    float planetY=centreY+orbital_distance*sin(angle);// planetY changes as angle updates changing overval of sin(angle)
+    planetX=centreX+orbital_distance*cos(angle);// planetX changes as angle updates changing overval of cos(angle)
+    planetY=centreY+orbital_distance*sin(angle);// planetY changes as angle updates changing overval of sin(angle)
     noStroke();//removes any outline
     fill(col);//sets the planet base colour
     circle(planetX, planetY, diameter);// planet is renderd
@@ -125,5 +143,10 @@ class Planets{
     }
     popStyle(); // restores settings saved above
 
+    }
+    // returns these values if the mouse is hovered within this area
+    boolean isHovered()
+    {
+      return dist(mouseX, mouseY, planetX, planetY)<= diameter/2; //finds the distance of mosue for planets cnetre and checks if ti si withing the palents radius
     }
 }

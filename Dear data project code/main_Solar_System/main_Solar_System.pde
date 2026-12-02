@@ -228,6 +228,16 @@ void drawPlanetPage()
   textAlign(LEFT);                        // Anchor text from left side
   text(paused ? "PLAY" : "PAUSE",10,110); // Displays the appropriate text based on the paused state
   popStyle(); //This restores the previous settings so the white stars in background do not have green onlines only the box
+
+  for(int i = 0; i< planetList.size(); i++)
+  {
+     Planets p=planetList.get(i);
+     if (p.isHovered())
+     {
+       PlanetsInfoBlock(p);
+       break;
+     }
+  }
 }
 
 
@@ -508,7 +518,10 @@ void buildPlanets(String starCode, float diameter)
     color patternColour = oppositeColour(planetColour);
     int pattern = planetPatternType(parts[2]);
     float speed = planetSpeed(parts[3]);
-    planetList.add(new Planets(orbitalDistance, planetSize, startAngle, speed, planetColour, patternColour, pattern));
+    int count = tally.get(key);
+    float localPct = (float)count / Planets_Total_Count;
+    float globalPct = (float)count / Total_Count;
+    planetList.add(new Planets(orbitalDistance, planetSize, startAngle, speed, planetColour, patternColour, pattern, parts[0], parts[1], parts[2], parts[3], count, localPct, globalPct));
   }
 }
 
@@ -665,4 +678,79 @@ int planetPatternType(String people)
     type = 10;
   }
   return type;
+}
+
+// Returns all codes for each category Are called in 
+String locationName(String code)
+{
+ if (code.equals("U")) return "University"; 
+ else if (code.equals("H")) return "Home";
+ else if (code.equals("W")) return "Work";
+ else if (code.equals("S")) return "Stratford";
+ else if (code.equals("I")) return "Ilford";
+ return code;
+}
+  
+String reasonName(String code)
+{ 
+ if(code.equals("GCC")) return "General Chit Chat";
+ else if (code.equals("HE")) return "Help";
+ else if (code.equals("H")) return "Hello";
+ else if (code.equals("L")) return "Lecture";
+ else if (code.equals("GN")) return "Good-Night";
+ else if (code.equals("B")) return "Bye";
+ else if (code.equals("T")) return "Tutorial";
+ else if (code.equals("R")) return "Reminder";
+ else if (code.equals("ESOC")) return "ESports Society";
+ else if (code.equals("M")) return "Movies";
+ else if (code.equals("Q")) return "Question";
+ else if (code.equals("F")) return "Food";
+ else if (code.equals("W")) return "Work";   
+ return code; 
+}
+  
+String peopleName(String code)
+{
+ if (code.equals("Fam")) return "Family";
+ else if (code.equals("Fri")) return "Friend";
+ else if (code.equals("Lec")) return "Lecturer";
+ else if (code.equals("Tut")) return "Tutorial Lecturer";
+ else if (code.equals("CW")) return "Co-Worker";
+ else if (code.equals("LS")) return "Lunch Staff";
+ else if (code.equals("S")) return "Students";
+ else if (code.equals("M")) return "Me";
+ else if (code.equals("DI")) return "Driving Instructor";
+ else if (code.equals("ESOC")) return "ESports Society";
+ return code;
+}
+  
+String methodName(String code)
+{
+ if (code.equals("V")) return "Verbal";
+ else if (code.equals("C")) return "Call";
+ else if (code.equals("T")) return "Text";
+ return code;
+}
+
+void PlanetsInfoBlock(Planets p)
+{
+   pushStyle();
+   // this makes the box for all the info to go into
+   noFill();
+   stroke(0,255,0);
+   strokeWeight(4);
+   rect(1130, 20 , 350, 240);
+   popStyle();
+   
+   // this displayes all the text for each plaent
+   pushStyle();
+   fill(0,255,0);
+   text("Location: " + locationName(p.location), 1140,50 );
+   text("Reason: " + reasonName(p.reason), 1140,80);
+   text("People: " + peopleName(p.people), 1140, 110);
+   text("Method: " + methodName(p.method), 1140, 140);
+   text("Count: " + p.count, 1140,170);
+   text("Percentage of Star: " + nf(p.localPct*100, 0,2) + "%", 1140, 200);
+   text("Percentage of all: " + nf(p.globalPct*100, 0,2) + "%", 1140, 230);
+   popStyle();
 }
