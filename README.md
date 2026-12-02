@@ -27,7 +27,6 @@ I have chosen to collect data on interactions I have with people.
     Me                 - Me
     Familty            - Fam
     Co-worker          - CW 
-    Driving Instructor - DI
     Lunch Staff        - LS
 
 Column 2: My Loaction at the time interaction.
@@ -35,7 +34,6 @@ Column 2: My Loaction at the time interaction.
     
     University - U
     Home       - H
-    Road       - R
     Stratford  - S
     Ilford     - I
     Work       - W
@@ -69,14 +67,11 @@ Column 4: People on reciving end or invloved in Interaction.
     Driving Instructor - DI
     Lunch Staff        - LS
     Students           - S
+    ESports Society    - ESOC
  
-Column 5 & 6: Dates and Timestamp for interaction.
-    Key:
 
-    Dates                         - DD/MM/YYYY
-    Timestamps ( Digital Format ) - HH/MM
 
-Column 7: Method fo interaction
+Column 5: Method fo interaction
     Key:
 
     Verbal        -V
