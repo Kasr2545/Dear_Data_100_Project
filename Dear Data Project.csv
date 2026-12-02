@@ -4,7 +4,7 @@ Fri,U,GCC,Fri,V
 Lec,U,L,Lec,V
 Tut,U,T,Tut,V
 Me,U,GCC,Fri,T
-Me,U,LU,LS,V
+Me,U,F,LS,V
 Me,U,GCC,Fri,T
 Tut,U,L,Lec,V
 Me,H,H,Fam,V
@@ -113,7 +113,7 @@ Fam,H,H,Fam,V
 Me,H,GCC,Fam,V
 Me,H,GCC,Fam,V
 Me,H,GCC,Fri,T
-Me,H,B,fam,V
+Me,H,B,Fam,V
 Me,I,H,DI,V
 Me,I,B,DI,V
 Me,H,H,Fam,V
@@ -152,8 +152,8 @@ Fam,H,GN,Fam,V
 Me,H,H,Fam,V
 Fam,H,GCC,Fam,V
 Me,H,GCC,Fam,V
-Me,H,GCC,Fir,C
-Me,H,GCC,Fir,T
+Me,H,GCC,Fri,C
+Me,H,GCC,Fri,T
 Fam,H,GCC,Fam,V
 Fam,H,GCC,Fam,V
 Me,H,GCC,Fam,V
@@ -173,7 +173,7 @@ Lec,U,L,S,V
 Me,U,GCC,Fri,V
 Tut,U,T,S,V
 Me,U,B,Fri,V
-Me,U,H,"Fa,",V
+Me,U,H,Fam,V
 Me,H,GCC,Fri,T
 Me,H,GCC,Fri,C
 Fam,H,GCC,M,V
