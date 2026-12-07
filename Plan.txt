@@ -94,7 +94,7 @@ Main Planet Formation:
         - Movement Orbit speed may be based on the time. Based on which quarter of the time (12-3, 3-6, 6,9, 9-12) it lands on it dictates the orbit speed.    
 
     ADDONS to plan:
-    - I have decided to add a text box where it shows details such as the name of star, its percentage value and Coordinates
-    - When Planet it creates a new page where star is centred with its name at top and a back button to go to main page.
-    - Added orbit lines to help with differentiation of each planet as it looks messy with just planets.
-    - Need to add pause button, this is so the planets can be stopped and hovered on for certain information the same way for the Sun -- Need to do
+    - I have decided to add a text box where it shows details such as the name of star, its percentage value and Coordinates -- completed
+    - When Planet it creates a new page where star is centred with its name at top and a back button to go to main page. -- completed
+    - Added orbit lines to help with differentiation of each planet as it looks messy with just planets.  -- completed
+    - Need to add pause button, this is so the planets can be stopped and hovered on for certain information the same way the it is done for the Stars. -- completed
