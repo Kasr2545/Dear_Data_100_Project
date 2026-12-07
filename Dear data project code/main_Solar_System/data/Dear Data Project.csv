@@ -1,10 +1,9 @@
-﻿Interactions:,,,,
-Initiator:,Location,Reason,People:,Method
+﻿Initiator,Location,Reason,People,Method
 Fri,U,GCC,Fri,V
 Lec,U,L,Lec,V
 Tut,U,T,Tut,V
 Me,U,GCC,Fri,T
-Me,U,F,LS,V
+Me,U,L,LS,V
 Me,U,GCC,Fri,T
 Tut,U,L,Lec,V
 Me,H,H,Fam,V
@@ -115,8 +114,8 @@ Me,H,GCC,Fam,V
 Me,H,GCC,Fri,T
 Me,H,B,Fam,V
 Me,I,H,DI,V
-Me,I,R,DI,V
-Me,H,R,Fam,V
+Me,I,B,DI,V
+Me,H,H,Fam,V
 Fri,H,GCC,Fri,C
 Fam,H,GCC,Fam,V
 Me,H,GN,Fam,V
@@ -201,8 +200,8 @@ Me,U,F,LS,V
 Me,U,GCC,Fri,V
 Tut,U,T,S,V
 Me,U,B,Fri,V
-Me,I,R,DI,V
-Me,I,R,DI,V
+Me,I,L,DI,V
+Me,I,B,DI,V
 Me,H,H,Fam,V
 Fri,H,GCC,M,T
 Fam,H,GCC,M,V
