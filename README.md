@@ -78,3 +78,10 @@ Column 5: Method fo interaction
     Call          -C
     Text          -T
   
+Guide on how to use the program:
+    - Go to main and press the start button.
+    - You will have 7 stars going left to right (largest to smallest, their is a very small red one on the tigh around 1-2 pixels big).
+    - Place you mouse over one of the seven stars then on top-right the info box appears stating the name of the Star, the perctntage of times the Initiator code appears and the coordinates of the centre of the star.
+    - When you click on a star, it opens a new page with the star in its centre with planets orbiting it. Their is a pause/play button, this stops the planets from moving.
+    - You can also hover on the planet and get infomation such as the type of planet (location), the colour of the planet and patter, then the pattern type as well as its speed.
+    - Their is a back button that takes you back to the previous page when clicked.
